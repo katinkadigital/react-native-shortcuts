@@ -59,6 +59,9 @@ Add the following line to your App's `Bridging-Header.h`
 
 > [!IMPORTANT]
 > A Bridging Header is required in iOS development when you want to use Objective-C code in a Swift project.
+> Add your bridging header to Objective-C Bridging Header under Swift Compiler-General (Target -> Build Settings -> Swift Compiler-General -> Objective-C Bridging Header)
+<img width="809" alt="Screenshot 2025-05-20 at 10 28 01 PM" src="https://github.com/user-attachments/assets/6817709a-7623-4bc7-8c50-79ff26ba8069" />
+
 ```objective-c
 #import "RNShortcuts.h"
 ```
