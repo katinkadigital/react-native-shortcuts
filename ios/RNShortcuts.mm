@@ -51,7 +51,8 @@ static RNShortcuts *sharedInstance = nil;
     dict[@"title"] = params.title() ?: @"";
     dict[@"subTitle"] = params.subTitle() ?: @"";
     dict[@"longLabel"] = params.longLabel() ?: @"";
-    
+    dict[@"iconName"] = params.iconName() ?: @"";
+
     return [dict copy];
 }
 #endif
