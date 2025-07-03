@@ -152,9 +152,9 @@ class RNShortcutsModule(reactContext: ReactApplicationContext) :
             .emit("onShortcutUsed", id)
     }
 
-    override fun onActivityResult(a: Activity?, b: Int, c: Int, d: Intent?) {}
+    override fun onActivityResult(a: Activity, b: Int, c: Int, d: Intent?) {}
 
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
         val shortCutId = intent?.getStringExtra("shortcutId")
         if (shortCutId != null) {
             sendEvent(shortCutId)
