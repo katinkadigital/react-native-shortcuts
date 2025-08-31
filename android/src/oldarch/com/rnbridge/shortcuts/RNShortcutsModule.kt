@@ -108,14 +108,28 @@ class RNShortcutsModule(reactContext: ReactApplicationContext) :
         val longLabel = params.getString("longLabel")
         val iconName = params.getString("iconName")
 
-        val intent = Intent(context, currentActivity?.javaClass).apply {
-            putExtra("shortcutId", id)
-            action = Intent.ACTION_VIEW
-        }
+        val launchIntent = context.packageManager
+            .getLaunchIntentForPackage(context.packageName)
+            ?.apply {
+                action = Intent.ACTION_MAIN
+                addCategory(Intent.CATEGORY_LAUNCHER)
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
+                putExtra("shortcutId", id)
+            }
+            ?: Intent(Intent.ACTION_MAIN).apply {
+                addCategory(Intent.CATEGORY_LAUNCHER)
+                `package` = context.packageName
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
+                putExtra("shortcutId", id)
+            }
 
         return ShortcutInfoCompat.Builder(context, id).apply {
             setShortLabel(shortLabel)
-            setIntent(intent)
+            setIntent(launchIntent)
             longLabel?.let { setLongLabel(it) }
             getIconResourceId(iconName = iconName).takeIf { it != 0 }
                 ?.let { icon -> setIcon(IconCompat.createWithResource(context, icon)) }
